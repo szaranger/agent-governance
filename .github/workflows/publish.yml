@@ -13,6 +13,13 @@ jobs:
       - uses: astral-sh/setup-uv@v5
         with:
           python-version: "3.12"
+      - name: Set unique TestPyPI version
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          version="$(uv version --short)"
+          version="${version%%+*}"
+          version="${version%%.dev*}"
+          uv version --frozen "${version}.dev${GITHUB_RUN_ID}$(printf '%03d' "$GITHUB_RUN_ATTEMPT")"
       - run: uv build
       - run: uvx twine check dist/*
       - uses: actions/upload-artifact@v4
