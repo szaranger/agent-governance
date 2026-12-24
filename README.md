@@ -85,6 +85,26 @@ pip install -e ".[dev]"                       # or: install pytest first
 pytest
 ```
 
+## Publishing
+
+The `Publish` workflow builds distributions and publishes to PyPI on a `v*`
+tag push. Before publishing, a PyPI project owner must configure a
+[trusted publisher](https://docs.pypi.org/trusted-publishers/adding-a-publisher/)
+for `agentic-governance` (or a pending publisher if the project does not yet
+exist) with these GitHub settings:
+
+- Owner: `szaranger`
+- Repository: `agent-governance`
+- Workflow filename: `publish.yml`
+- Environment: `pypi`
+
+An `invalid-publisher` error means PyPI could not match the workflow's
+identity to a configured publisher. Correct the settings on PyPI, then rerun
+the failed publishing job. Reruns use the workflow at the original tag, not
+later changes to the default branch. Manual workflow dispatch publishes to
+TestPyPI instead and requires its own trusted publisher with environment
+`testpypi`.
+
 ## How the code maps to the eight steps
 
 | # | Step | Implementation |
