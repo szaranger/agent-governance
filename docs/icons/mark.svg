@@ -1,9 +1,62 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title">
   <title id="title">Agent Governance</title>
-  <rect width="64" height="64" rx="14" fill="#15202b"/>
-  <path fill="#e8eef3" d="M15.5 44.5V18.5c0-3.6 2.9-6.5 6.5-6.5h20c3.6 0 6.5 2.9 6.5 6.5v26h-7.25V19.75H22.75V44.5H15.5z"/>
-  <circle cx="32" cy="30.5" r="7" fill="#1b7a56"/>
-  <rect x="16.5" y="50" width="9" height="3.5" rx="1.75" fill="#1b7a56"/>
-  <rect x="27.5" y="50" width="9" height="3.5" rx="1.75" fill="#c4922a"/>
-  <rect x="38.5" y="50" width="9" height="3.5" rx="1.75" fill="#d24a55"/>
+  <defs>
+    <linearGradient id="tile" x1="8" y1="2" x2="58" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#24384c"/>
+      <stop offset="0.45" stop-color="#15202b"/>
+      <stop offset="1" stop-color="#0b1219"/>
+    </linearGradient>
+    <radialGradient id="glow-allow" cx="46" cy="14" r="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2fbe84" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#2fbe84" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-deny" cx="16" cy="54" r="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e25b66" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#e25b66" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="paper" x1="13" y1="10" x2="51" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#d9e4ec"/>
+    </linearGradient>
+    <linearGradient id="lamp-allow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4ad39a"/>
+      <stop offset="1" stop-color="#146644"/>
+    </linearGradient>
+    <linearGradient id="lamp-escalate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f0c15a"/>
+      <stop offset="1" stop-color="#8a6410"/>
+    </linearGradient>
+    <linearGradient id="lamp-deny" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f0717b"/>
+      <stop offset="1" stop-color="#9b1c28"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="0.35" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="tile-clip">
+      <rect width="64" height="64" rx="14"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#tile-clip)">
+    <rect width="64" height="64" fill="url(#tile)"/>
+    <rect width="64" height="64" fill="url(#glow-allow)"/>
+    <rect width="64" height="64" fill="url(#glow-deny)"/>
+    <rect width="64" height="28" fill="url(#rim)"/>
+    <rect x="15.2" y="13.4" width="36.6" height="40.4" rx="5" fill="#05080c" opacity="0.38"/>
+    <rect x="13" y="11" width="38" height="42" rx="5" fill="url(#paper)"/>
+    <rect x="13" y="11" width="38" height="8" rx="5" fill="#ffffff" opacity="0.55"/>
+    <circle cx="21.2" cy="22.2" r="4.15" fill="#1b7a56" opacity="0.22"/>
+    <circle cx="21.2" cy="22.2" r="3.15" fill="url(#lamp-allow)"/>
+    <circle cx="20.3" cy="21.2" r="1.05" fill="#ffffff" opacity="0.55"/>
+    <rect x="27.2" y="20.7" width="18.4" height="3.1" rx="1.55" fill="#1b2a38"/>
+    <circle cx="21.2" cy="32" r="4.15" fill="#c4922a" opacity="0.2"/>
+    <circle cx="21.2" cy="32" r="3.15" fill="url(#lamp-escalate)"/>
+    <circle cx="20.3" cy="31" r="1.05" fill="#ffffff" opacity="0.5"/>
+    <rect x="27.2" y="30.5" width="15.2" height="3.1" rx="1.55" fill="#1b2a38"/>
+    <circle cx="21.2" cy="41.8" r="4.15" fill="#d24a55" opacity="0.2"/>
+    <circle cx="21.2" cy="41.8" r="3.15" fill="url(#lamp-deny)"/>
+    <circle cx="20.3" cy="40.8" r="1.05" fill="#ffffff" opacity="0.5"/>
+    <rect x="27.2" y="40.3" width="12.2" height="3.1" rx="1.55" fill="#1b2a38"/>
+  </g>
 </svg>
