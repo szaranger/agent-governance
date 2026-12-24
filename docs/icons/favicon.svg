@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" role="img" aria-labelledby="title">
+  <title id="title">Agent Governance</title>
+  <rect width="32" height="32" rx="7" fill="#15202b"/>
+  <path fill="#e8eef3" d="M7 24V10.2C7 8 8.8 6.2 11 6.2h10c2.2 0 4 1.8 4 4V24h-4V10.4H11V24H7z"/>
+  <circle cx="16" cy="16.2" r="4.15" fill="#1b7a56"/>
+</svg>

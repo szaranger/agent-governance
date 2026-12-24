@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Agent Governance</title>
+  <rect width="64" height="64" rx="14" fill="#15202b"/>
+  <path fill="#e8eef3" d="M15.5 44.5V18.5c0-3.6 2.9-6.5 6.5-6.5h20c3.6 0 6.5 2.9 6.5 6.5v26h-7.25V19.75H22.75V44.5H15.5z"/>
+  <circle cx="32" cy="30.5" r="7" fill="#1b7a56"/>
+  <rect x="16.5" y="50" width="9" height="3.5" rx="1.75" fill="#1b7a56"/>
+  <rect x="27.5" y="50" width="9" height="3.5" rx="1.75" fill="#c4922a"/>
+  <rect x="38.5" y="50" width="9" height="3.5" rx="1.75" fill="#d24a55"/>
+</svg>

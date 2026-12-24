@@ -1,5 +1,9 @@
 # Agentic AI Governance Framework
 
+<p align="center">
+  <img src="docs/icons/mark.svg" width="72" height="72" alt="Agent Governance icon">
+</p>
+
 A small, dependency-free Python reference implementation of **agentic AI governance**: the structured management of delegated authority in autonomous AI systems that plan and execute actions on behalf of an organisation.
 
 It is based on the lifecycle and eight-step implementation model in Palo Alto Networks' [A Complete Guide to Agentic AI Governance](https://www.paloaltonetworks.com.au/cyberpedia/what-is-agentic-ai-governance).
