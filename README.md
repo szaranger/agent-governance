@@ -127,7 +127,11 @@ identity to a configured publisher. Correct the settings on PyPI, then rerun
 the failed publishing job. Reruns use the workflow at the original tag, not
 later changes to the default branch. Manual workflow dispatch publishes to
 TestPyPI instead and requires its own trusted publisher with environment
-`testpypi`.
+`testpypi`. Each manual run builds a unique development version based on the
+project version, run ID, and attempt; it does not overwrite an existing
+TestPyPI release. Dispatch a new run to test changes, since reruns use the
+original workflow and commit. Rerunning only the publishing job reuses the
+original build artifact; rerun all jobs to build a new version.
 
 ## How the code maps to the eight steps
 
