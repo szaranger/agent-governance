@@ -27,7 +27,7 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/szaranger/agent-governance"
+Homepage = "https://szaranger.github.io/agent-governance/"
 Repository = "https://github.com/szaranger/agent-governance"
 Issues = "https://github.com/szaranger/agent-governance/issues"
 

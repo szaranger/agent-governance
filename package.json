@@ -1,0 +1,17 @@
+{
+  "name": "agent-governance-docs",
+  "private": true,
+  "description": "Build the static docs site styles. The Python package itself has no Node runtime.",
+  "scripts": {
+    "build:css": "tailwindcss -i ./docs/css/input.css -o ./docs/css/site.css --minify",
+    "watch:css": "tailwindcss -i ./docs/css/input.css -o ./docs/css/site.css --watch",
+    "vendor:icons": "cp node_modules/lucide/dist/umd/lucide.min.js docs/js/lucide.min.js",
+    "vendor:highlight": "cp node_modules/@highlightjs/cdn-assets/highlight.min.js docs/js/highlight.min.js"
+  },
+  "devDependencies": {
+    "@highlightjs/cdn-assets": "11.13.0",
+    "@tailwindcss/cli": "4.3.5",
+    "lucide": "1.95.0",
+    "tailwindcss": "4.3.5"
+  }
+}

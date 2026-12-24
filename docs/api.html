@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API | Agentic AI Governance</title>
+  <meta name="description" content="Charter, govern() versus authorize(), approvals, audit, shutdown, and production notes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Azeret+Mono:wght@400;600&family=Besley:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="sticky top-0 z-20 border-b border-line bg-white/90 backdrop-blur-md">
+    <div class="relative mx-auto flex min-h-16 w-[min(1160px,calc(100%-2.5rem))] items-center justify-between gap-4 py-3">
+      <a class="flex items-center gap-3 text-frost no-underline hover:text-frost" href="index.html">
+        <span class="size-2.5 rounded-full bg-allow shadow-[0_0_0_4px_rgba(27,122,86,0.14)]" aria-hidden="true"></span>
+        <span class="flex flex-col">
+          <span class="font-display text-xl font-semibold leading-tight tracking-[-0.01em]">Agent Governance</span>
+          <span class="text-xs text-mute">Runtime control for delegated authority</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <i data-lucide="menu" class="size-4"></i>
+        Menu
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="index.html"><i data-lucide="house"></i>Home</a>
+        <a href="quickstart.html"><i data-lucide="play"></i>Quick start</a>
+        <a href="model.html"><i data-lucide="layers"></i>Model</a>
+        <a href="api.html" aria-current="page"><i data-lucide="code-xml"></i>API</a>
+        <a href="standards.html"><i data-lucide="shield-check"></i>Standards</a>
+        <a href="https://github.com/szaranger/agent-governance">
+          <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          GitHub
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page page-docs">
+    <nav class="docs-nav" aria-label="On this page">
+      <p>API</p>
+      <ul>
+        <li><a href="#charter"><i data-lucide="scroll-text"></i>Charter</a></li>
+        <li><a href="#govern"><i data-lucide="shield-check"></i>govern() and authorize()</a></li>
+        <li><a href="#approvals"><i data-lucide="user-check"></i>Approvals</a></li>
+        <li><a href="#audit"><i data-lucide="notebook-tabs"></i>Audit</a></li>
+        <li><a href="#shutdown"><i data-lucide="power"></i>Shutdown</a></li>
+        <li><a href="#admission"><i data-lucide="package-check"></i>Tool admission</a></li>
+        <li><a href="#production"><i data-lucide="building"></i>Production notes</a></li>
+      </ul>
+    </nav>
+
+    <article class="prose">
+      <h1>API</h1>
+      <p class="lede">Import from <code>agent_governance</code>. The public surface is listed in the package <code>__all__</code>.</p>
+
+      <h2 id="charter" class="with-icon"><i data-lucide="scroll-text" class="icon-lg"></i>Charter</h2>
+      <p><code>AgentCharter</code> is the agent’s delegation of authority: purpose, tier, owners, credential label, tools, prohibited actions, and allowed data classes. Creating a charter that both allows and prohibits the same action raises <code>ValueError</code>.</p>
+      <p><code>ToolPolicy</code> is the least-privilege rule for one tool: allowed actions, optional numeric approval threshold and hard limit, validators, and a per-minute rate limit (30 by default).</p>
+      <p><code>ActionRequest</code> carries the agent, tool, action, params, data classes, <code>on_behalf_of</code>, session id, and optional <code>peer_agent</code>.</p>
+
+      <h2 id="govern" class="with-icon"><i data-lucide="shield-check" class="icon-lg"></i>govern() and authorize()</h2>
+      <p><code>authorize()</code> reports a decision. A caller that ignores it can still perform the action. Call tools through <code>govern()</code>.</p>
+      <div class="code-block">
+        <pre><code class="language-python">safe = gw.govern(create_purchase_order, tool="erp", action="create_purchase_order",
+                 data_classes={"procurement"}, on_behalf_of="alice@corp")
+safe(amount=1_200, vendor_approved=True)          # calls through
+# safe(amount=12_000, vendor_approved=True)       # raises GovernanceEscalated
+# safe.call_approved(approval_id)                 # calls through after a human approves</code></pre>
+      </div>
+      <p>Governed calls take keyword arguments only. Positional arguments are denied. An escalate decision raises <code>GovernanceEscalated</code> and does not call the function. A deny raises <code>GovernanceDenied</code>.</p>
+      <p>When the caller needs the result object:</p>
+      <div class="code-block">
+        <pre><code class="language-python">result = gw.authorize(ActionRequest(
+    agent_id="procurement-agent-01", tool="erp", action="create_purchase_order",
+    params={"amount": 12_000, "vendor_approved": True},
+    data_classes={"procurement"}, on_behalf_of="alice@corp",
+))
+
+if result.decision == Decision.ALLOW:
+    ...
+elif result.decision == Decision.ESCALATE:
+    gw.approvals.decide(result.approval_id, by="proc-manager@corp", approve=True)
+    gw.execute_approved(result.approval_id)
+else:
+    ...  # blocked; result.reason explains why</code></pre>
+      </div>
+
+      <h2 id="approvals" class="with-icon"><i data-lucide="user-check" class="icon-lg"></i>Approvals</h2>
+      <p>Approvals are single-use and bound to a digest of the request. Session id is attribution, not part of the action, so it is left out of the digest. The default lifetime is 24 hours (<code>approval_ttl</code>).</p>
+      <p>Only the designated approval owner can decide. The requester cannot approve their own action. <code>execute_approved()</code> consumes the approval only after a fresh policy check. It cannot release while the agent is suspended, decommissioned, past its authority period, or after the payload or the charter has changed in a way the charter now denies. A consumed approval cannot be replayed.</p>
+
+      <h2 id="audit" class="with-icon"><i data-lucide="notebook-tabs" class="icon-lg"></i>Audit</h2>
+      <p><code>AuditLog</code> is append-only and hash-chained. Pass a file path for an append-only JSONL chain. <code>verify()</code> checks memory. <code>verify_disk()</code> re-reads the file. A rewritten file fails verification and further appends raise <code>AuditIntegrityError</code>.</p>
+      <p>Ship that file to an external or write-once sink. The in-memory log is the default when no path is given.</p>
+
+      <h2 id="shutdown" class="with-icon"><i data-lucide="power" class="icon-lg"></i>Shutdown</h2>
+      <ul>
+        <li><code>suspend(by, reason)</code>: intervention owner, or the drift tripwire. Only from deployed.</li>
+        <li><code>resume(by, reason)</code>: accountable executive only. Only from suspended.</li>
+        <li><code>decommission(by)</code>: accountable executive or intervention owner. Revokes the credential flag and retains records.</li>
+        <li><code>attest(by)</code>: accountable executive renews delegated authority for another review interval.</li>
+      </ul>
+
+      <h2 id="admission" class="with-icon"><i data-lucide="package-check" class="icon-lg"></i>Tool admission</h2>
+      <p>Before deployment, <code>admit_tool()</code> screens an MCP-style manifest for hidden instructions, schema drift, and a changed server id. Admission is refused once the agent is deployed. Findings raise <code>ToolAdmissionError</code>.</p>
+
+      <h2 id="production" class="with-icon"><i data-lucide="building" class="icon-lg"></i>Production notes</h2>
+      <ul>
+        <li><strong>Enforcement.</strong> Call tools through <code>govern()</code>. Screen tool manifests with <code>admit_tool()</code> before deployment.</li>
+        <li><strong>Persistence.</strong> Pass a file path to <code>AuditLog</code> and call <code>verify_disk()</code> from a process that still holds the log.</li>
+        <li><strong>Configurable values.</strong> Thresholds, rate limits, the 24-hour approval TTL, tier sign-off counts, and review intervals are illustrative defaults. Set them from your own risk appetite. <code>GovernanceGateway(..., tripwire=False)</code> leaves drift as a report only.</li>
+        <li><strong>Identity.</strong> <code>credential_id</code> is a label here. Integrate with your IAM so the gateway controls real credential issuance and revocation. Peer trust is a name allow-list supplied by the caller.</li>
+        <li><strong>Drift review.</strong> After at least 20 decisions, a high deny rate, a high escalation rate, or a tool outside the baseline suspends a deployed agent when the tripwire is on. Resume still requires the accountable executive.</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer class="border-t border-line bg-panel-2">
+    <div class="mx-auto w-[min(1160px,calc(100%-2.5rem))] py-5 text-sm text-mute">
+      <p class="mb-1.5">Educational reference implementation. Not legal, compliance, or security advice.</p>
+      <p class="mb-1.5">Author: Sean Amarasinghe</p>
+      <p class="m-0"><a href="https://github.com/szaranger/agent-governance">Source on GitHub</a>. Apache-2.0.</p>
+    </div>
+  </footer>
+  <script src="js/lucide.min.js"></script>
+  <script src="js/highlight.min.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

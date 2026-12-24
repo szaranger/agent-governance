@@ -4,6 +4,27 @@ A small, dependency-free Python reference implementation of **agentic AI governa
 
 It is based on the lifecycle and eight-step implementation model in Palo Alto Networks' [A Complete Guide to Agentic AI Governance](https://www.paloaltonetworks.com.au/cyberpedia/what-is-agentic-ai-governance).
 
+Documentation: [https://szaranger.github.io/agent-governance/](https://szaranger.github.io/agent-governance/)
+
+## Website
+
+The project site lives in [`docs/`](docs/). After those files are committed on `main`:
+
+```bash
+./scripts/deploy-web.sh
+```
+
+That enables GitHub Pages from `main` `/docs` and requests a build. Use `./scripts/deploy-web.sh --push` to push `main` first. Preview locally with `python -m http.server --directory docs`.
+
+The site styles are built with Tailwind CSS. Lucide supplies interface icons, highlight.js colors Python samples, and Simple Icons supplies the GitHub and Python marks. Rebuild the stylesheet after changing markup or `docs/css/input.css`:
+
+```bash
+npm install
+npm run vendor:icons
+npm run vendor:highlight
+npm run build:css
+```
+
 ## Why this exists
 
 Traditional AI governance focuses on **output risk**: is the answer accurate, fair, compliant? Agents add **action risk**: they call tools, hold credentials, and change records without waiting for a human. Governance therefore has to move from policy documents to **runtime control**.
@@ -20,6 +41,9 @@ This framework puts that control in code. The agent never calls tools directly. 
 ```
 agent-governance/
 ├── pyproject.toml
+├── docs/              # GitHub Pages site
+├── scripts/
+│   └── deploy-web.sh  # publish docs/ to GitHub Pages
 └── src/agent_governance/
     ├── types.py       # charter, owners, tool policy, impact assessment, requests
     ├── audit.py       # tamper-evident audit log (step 5)

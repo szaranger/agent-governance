@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Standards | Agentic AI Governance</title>
+  <meta name="description" content="Alignment with NIST, ISO, the EU AI Act, and OWASP Top 10 for Agentic Applications.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Azeret+Mono:wght@400;600&family=Besley:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="sticky top-0 z-20 border-b border-line bg-white/90 backdrop-blur-md">
+    <div class="relative mx-auto flex min-h-16 w-[min(1160px,calc(100%-2.5rem))] items-center justify-between gap-4 py-3">
+      <a class="flex items-center gap-3 text-frost no-underline hover:text-frost" href="index.html">
+        <span class="size-2.5 rounded-full bg-allow shadow-[0_0_0_4px_rgba(27,122,86,0.14)]" aria-hidden="true"></span>
+        <span class="flex flex-col">
+          <span class="font-display text-xl font-semibold leading-tight tracking-[-0.01em]">Agent Governance</span>
+          <span class="text-xs text-mute">Runtime control for delegated authority</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <i data-lucide="menu" class="size-4"></i>
+        Menu
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="index.html"><i data-lucide="house"></i>Home</a>
+        <a href="quickstart.html"><i data-lucide="play"></i>Quick start</a>
+        <a href="model.html"><i data-lucide="layers"></i>Model</a>
+        <a href="api.html"><i data-lucide="code-xml"></i>API</a>
+        <a href="standards.html" aria-current="page"><i data-lucide="shield-check"></i>Standards</a>
+        <a href="https://github.com/szaranger/agent-governance">
+          <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          GitHub
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page page-docs">
+    <nav class="docs-nav" aria-label="On this page">
+      <p>Standards</p>
+      <ul>
+        <li><a href="#alignment"><i data-lucide="list"></i>Alignment</a></li>
+        <li><a href="#owasp"><i data-lucide="shield-check"></i>OWASP agentic risks</a></li>
+        <li><a href="#disclaimer"><i data-lucide="info"></i>Disclaimer</a></li>
+      </ul>
+    </nav>
+
+    <article class="prose">
+      <h1>Standards</h1>
+      <p class="lede">This code is an educational reference, not a certified implementation of any of these documents. Clause-level mappings for NIST, ISO, and the EU AI Act are left to the deploying organisation.</p>
+
+      <h2 id="alignment" class="with-icon"><i data-lucide="list" class="icon-lg"></i>Alignment</h2>
+      <ul>
+        <li><a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST AI Risk Management Framework</a></li>
+        <li><a href="https://www.iso.org/standard/42001">ISO/IEC 42001:2023</a> (AI management systems)</li>
+        <li><a href="https://www.iso.org/standard/42005">ISO/IEC 42005</a> (AI impact assessment)</li>
+        <li><a href="https://www.iso.org/standard/77304.html">ISO/IEC 23894</a> (AI risk management)</li>
+        <li><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng">EU AI Act</a></li>
+        <li><a href="https://owasp.org/www-project-top-10-for-large-language-model-applications">OWASP Top 10 for LLM Applications</a></li>
+      </ul>
+
+      <h2 id="owasp" class="with-icon"><i data-lucide="shield-check" class="icon-lg"></i>OWASP Top 10 for Agentic Applications (2026)</h2>
+      <p>Status is <strong>Enforced</strong> (the control in this package addresses the risk for an in-process tool call), <strong>Partial</strong> (a control exists and a material gap remains), or <strong>Out of scope</strong> (this package does not implement that control). Nothing here is a third-party assessment.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Risk</th>
+              <th>Status</th>
+              <th>What this package does</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>ASI01</td>
+              <td>Agent goal hijack</td>
+              <td><span class="status status-partial"><i data-lucide="triangle-exclamation-point"></i>Partial</span></td>
+              <td>The gateway does not trust the prompt. <code>admit_tool()</code> rejects hidden instructions and stealth Unicode in a tool description. User prompts and tool results are not classified.</td>
+            </tr>
+            <tr>
+              <td>ASI02</td>
+              <td>Tool misuse and exploitation</td>
+              <td><span class="status status-partial"><i data-lucide="triangle-exclamation-point"></i>Partial</span></td>
+              <td>Allow-list, prohibitions, validators, numeric ceilings, and <code>govern()</code>, which runs the function only after allow. Tool output is not inspected.</td>
+            </tr>
+            <tr>
+              <td>ASI03</td>
+              <td>Identity and privilege abuse</td>
+              <td><span class="status status-partial"><i data-lucide="triangle-exclamation-point"></i>Partial</span></td>
+              <td>Per-agent credential flag, data-class boundary, least-privilege actions. <code>credential_id</code> is a label, not a verified identity, and decommission does not revoke a real credential.</td>
+            </tr>
+            <tr>
+              <td>ASI04</td>
+              <td>Agentic supply chain</td>
+              <td><span class="status status-partial"><i data-lucide="triangle-exclamation-point"></i>Partial</span></td>
+              <td>Admission screens hidden instructions, schema drift, and server-id changes, and refuses admission after deployment. There is no SBOM or dependency scan.</td>
+            </tr>
+            <tr>
+              <td>ASI05</td>
+              <td>Unexpected code execution</td>
+              <td><span class="status status-out"><i data-lucide="ban"></i>Out of scope</span></td>
+              <td>Sandboxing and command denylists belong to the host that runs the tool.</td>
+            </tr>
+            <tr>
+              <td>ASI06</td>
+              <td>Memory and context poisoning</td>
+              <td><span class="status status-out"><i data-lucide="ban"></i>Out of scope</span></td>
+              <td>Memory and retrieval writes are not on the gateway path.</td>
+            </tr>
+            <tr>
+              <td>ASI07</td>
+              <td>Insecure inter-agent communication</td>
+              <td><span class="status status-partial"><i data-lucide="triangle-exclamation-point"></i>Partial</span></td>
+              <td>Peer agents must be on <code>allowed_peer_agents</code>. The name is whatever the caller puts on the request; there is no authentication, integrity check, or replay protection.</td>
+            </tr>
+            <tr>
+              <td>ASI08</td>
+              <td>Cascading failures</td>
+              <td><span class="status status-partial"><i data-lucide="triangle-exclamation-point"></i>Partial</span></td>
+              <td>Per-tool rate limit, and a drift tripwire that suspends the agent. There is no circuit breaker across agents.</td>
+            </tr>
+            <tr>
+              <td>ASI09</td>
+              <td>Human-agent trust exploitation</td>
+              <td><span class="status status-partial"><i data-lucide="triangle-exclamation-point"></i>Partial</span></td>
+              <td>Approvals are bound to a request digest, expire (default 24 hours), enforce separation of duties, and are re-checked against the charter on release. There is no operator interface that presents the consequences of the action.</td>
+            </tr>
+            <tr>
+              <td>ASI10</td>
+              <td>Rogue agents</td>
+              <td><span class="status status-partial"><i data-lucide="triangle-exclamation-point"></i>Partial</span></td>
+              <td>After 20 decisions, a high deny rate, a high escalation rate, or an off-baseline tool suspends the agent. That is a tripwire for this agent, not a quarantine of its peers.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="disclaimer" class="with-icon"><i data-lucide="info" class="icon-lg"></i>Disclaimer</h2>
+      <div class="note">
+        <p class="m-0">This is an educational reference implementation, not legal, compliance, or security advice. Review and adapt it to your own environment and regulatory obligations before relying on it.</p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="border-t border-line bg-panel-2">
+    <div class="mx-auto w-[min(1160px,calc(100%-2.5rem))] py-5 text-sm text-mute">
+      <p class="mb-1.5">Educational reference implementation. Not legal, compliance, or security advice.</p>
+      <p class="mb-1.5">Author: Sean Amarasinghe</p>
+      <p class="m-0"><a href="https://github.com/szaranger/agent-governance">Source on GitHub</a>. Apache-2.0.</p>
+    </div>
+  </footer>
+  <script src="js/lucide.min.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

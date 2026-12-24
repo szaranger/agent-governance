@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Governance model | Agentic AI Governance</title>
+  <meta name="description" content="Lifecycle, owners, risk tiers, eight-step mapping, and the authorize() evaluation order.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Azeret+Mono:wght@400;600&family=Besley:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="sticky top-0 z-20 border-b border-line bg-white/90 backdrop-blur-md">
+    <div class="relative mx-auto flex min-h-16 w-[min(1160px,calc(100%-2.5rem))] items-center justify-between gap-4 py-3">
+      <a class="flex items-center gap-3 text-frost no-underline hover:text-frost" href="index.html">
+        <span class="size-2.5 rounded-full bg-allow shadow-[0_0_0_4px_rgba(27,122,86,0.14)]" aria-hidden="true"></span>
+        <span class="flex flex-col">
+          <span class="font-display text-xl font-semibold leading-tight tracking-[-0.01em]">Agent Governance</span>
+          <span class="text-xs text-mute">Runtime control for delegated authority</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <i data-lucide="menu" class="size-4"></i>
+        Menu
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="index.html"><i data-lucide="house"></i>Home</a>
+        <a href="quickstart.html"><i data-lucide="play"></i>Quick start</a>
+        <a href="model.html" aria-current="page"><i data-lucide="layers"></i>Model</a>
+        <a href="api.html"><i data-lucide="code-xml"></i>API</a>
+        <a href="standards.html"><i data-lucide="shield-check"></i>Standards</a>
+        <a href="https://github.com/szaranger/agent-governance">
+          <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          GitHub
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page page-docs">
+    <nav class="docs-nav" aria-label="On this page">
+      <p>Model</p>
+      <ul>
+        <li><a href="#lifecycle"><i data-lucide="workflow"></i>Lifecycle</a></li>
+        <li><a href="#tiers"><i data-lucide="chart-no-axes-column"></i>Risk tiers</a></li>
+        <li><a href="#owners"><i data-lucide="users"></i>Owners</a></li>
+        <li><a href="#steps"><i data-lucide="list-ordered"></i>Eight steps</a></li>
+        <li><a href="#evaluation"><i data-lucide="list-checks"></i>Evaluation order</a></li>
+      </ul>
+    </nav>
+
+    <article class="prose">
+      <h1>Governance model</h1>
+      <p class="lede">The package follows the lifecycle and eight-step implementation model in Palo Alto Networks’ <a href="https://www.paloaltonetworks.com.au/cyberpedia/what-is-agentic-ai-governance">A Complete Guide to Agentic AI Governance</a>.</p>
+
+      <h2 id="lifecycle" class="with-icon"><i data-lucide="workflow" class="icon-lg"></i>Lifecycle</h2>
+      <p>An agent moves through <code>design</code>, <code>development</code>, <code>pre_deployment_testing</code>, and <code>deployed</code>. It can also be <code>suspended</code> or <code>decommissioned</code>. Transitions are validated and logged. Skipping testing or the impact assessment raises <code>GovernanceError</code>.</p>
+      <figure class="figure">
+        <figcaption>Main lifecycle, then the side states that can interrupt or end it.</figcaption>
+        <ol class="lifecycle m-0 mb-3 flex list-none flex-wrap gap-2 p-0">
+          <li class="flex items-center gap-1.5 rounded-sm border border-line bg-panel-2 px-2.5 py-1.5 font-mono text-xs">design</li>
+          <li class="flex items-center gap-1.5 rounded-sm border border-line bg-panel-2 px-2.5 py-1.5 font-mono text-xs">development</li>
+          <li class="flex items-center gap-1.5 rounded-sm border border-line bg-panel-2 px-2.5 py-1.5 font-mono text-xs">testing</li>
+          <li class="flex items-center gap-1.5 rounded-sm border border-line bg-panel-2 px-2.5 py-1.5 font-mono text-xs">deployed</li>
+        </ol>
+        <ul class="lifecycle-side m-0 flex list-none flex-wrap gap-2 p-0">
+          <li class="rounded-sm border border-dashed border-line px-2.5 py-1.5 font-mono text-xs text-mute">suspended</li>
+          <li class="rounded-sm border border-dashed border-line px-2.5 py-1.5 font-mono text-xs text-mute">decommissioned</li>
+        </ul>
+      </figure>
+      <p>Authority is granted for a review interval (90 days by default). It expires unless the accountable executive calls <code>attest()</code>.</p>
+
+      <h2 id="tiers" class="with-icon"><i data-lucide="chart-no-axes-column" class="icon-lg"></i>Risk tiers</h2>
+      <p><code>Tier.LOW</code>, <code>Tier.MEDIUM</code>, and <code>Tier.HIGH</code> scale the required review depth. Deployment needs 0, 1, or 3 distinct sign-offs respectively, plus a complete assessment and a passed simulation.</p>
+      <figure class="figure">
+        <figcaption>Sign-offs required before deployment. Each meter shows the count for that tier.</figcaption>
+        <div class="grid gap-3 sm:grid-cols-3">
+          <div class="rounded-lg border border-line bg-panel p-3.5">
+            <h3 class="mt-0 mb-1.5 text-lg">Low</h3>
+            <p class="mb-2.5 text-sm text-mute">0 sign-offs</p>
+            <div class="flex gap-1" aria-hidden="true">
+              <span class="size-2.5 rounded-sm border border-line bg-panel-2"></span>
+              <span class="size-2.5 rounded-sm border border-line bg-panel-2"></span>
+              <span class="size-2.5 rounded-sm border border-line bg-panel-2"></span>
+            </div>
+          </div>
+          <div class="rounded-lg border border-line bg-panel p-3.5">
+            <h3 class="mt-0 mb-1.5 text-lg">Medium</h3>
+            <p class="mb-2.5 text-sm text-mute">1 sign-off</p>
+            <div class="flex gap-1" aria-hidden="true">
+              <span class="size-2.5 rounded-sm border border-allow bg-allow"></span>
+              <span class="size-2.5 rounded-sm border border-line bg-panel-2"></span>
+              <span class="size-2.5 rounded-sm border border-line bg-panel-2"></span>
+            </div>
+          </div>
+          <div class="rounded-lg border border-line bg-panel p-3.5">
+            <h3 class="mt-0 mb-1.5 text-lg">High</h3>
+            <p class="mb-2.5 text-sm text-mute">3 sign-offs</p>
+            <div class="flex gap-1" aria-hidden="true">
+              <span class="size-2.5 rounded-sm border border-allow bg-allow"></span>
+              <span class="size-2.5 rounded-sm border border-allow bg-allow"></span>
+              <span class="size-2.5 rounded-sm border border-allow bg-allow"></span>
+            </div>
+          </div>
+        </div>
+      </figure>
+
+      <h2 id="owners" class="with-icon"><i data-lucide="users" class="icon-lg"></i>Owners</h2>
+      <p>Accountability is assigned to named people before deployment.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Role</th>
+              <th>Responsibility</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>accountable_executive</code></td>
+              <td>Primary accountability; can resume and re-attest the agent</td>
+            </tr>
+            <tr>
+              <td><code>monitoring_owner</code></td>
+              <td>Watches behaviour</td>
+            </tr>
+            <tr>
+              <td><code>approval_owner</code></td>
+              <td>Approves high-impact actions</td>
+            </tr>
+            <tr>
+              <td><code>intervention_owner</code></td>
+              <td>Can suspend execution</td>
+            </tr>
+            <tr>
+              <td><code>incident_owner</code></td>
+              <td>Investigates and reports material impact</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="steps" class="with-icon"><i data-lucide="list-ordered" class="icon-lg"></i>Eight steps</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Step</th>
+              <th>Implementation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>Define scope and authority</td>
+              <td><code>AgentCharter</code>: purpose, allowed tools, explicit <code>prohibited_actions</code>, allowed data classes. Contradictory charters are rejected at creation.</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Map identity and access</td>
+              <td>Dedicated <code>credential_id</code> per agent; per-tool least-privilege <code>ToolPolicy</code>; <code>allowed_peer_agents</code> allow-list for agent-to-agent trust.</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>Pre-deployment impact assessment</td>
+              <td><code>ImpactAssessment</code> is a hard lifecycle gate. Deployment is blocked without a complete assessment, a passed simulation, and enough sign-offs for the risk tier.</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>Runtime controls</td>
+              <td><code>authorize()</code> returns allow, escalate, or deny. <code>govern()</code> calls the tool only after allow. Unexpected evaluation errors deny.</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>Logging and traceability</td>
+              <td><code>AuditLog</code>: append-only and hash-chained. <code>verify()</code> checks memory; <code>verify_disk()</code> re-reads the file. Every gateway entry carries <code>charter_hash</code>, plus agent, session, and <code>on_behalf_of</code>.</td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td>Human oversight thresholds</td>
+              <td><code>ApprovalQueue</code> routes over-threshold actions to a named approver, binds the approval to a digest of the request, expires it, and enforces separation of duties. <code>execute_approved()</code> checks the charter again before release.</td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td>Incident response and shutdown</td>
+              <td><code>suspend()</code> (intervention owner, or the drift tripwire), <code>resume()</code> (accountable executive only), <code>decommission()</code> (accountable executive or intervention owner; revokes credentials, retains records).</td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td>Ongoing evaluation and drift</td>
+              <td><code>DriftMonitor</code> flags high deny or escalation rates and tools outside the baseline. With the tripwire on, those findings call <code>suspend()</code> automatically.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="evaluation" class="with-icon"><i data-lucide="list-checks" class="icon-lg"></i>Evaluation order in authorize()</h2>
+      <p>The first failing check denies the request:</p>
+      <figure class="figure">
+        <figcaption>Ten checks in order. A failed check denies. Thresholds can escalate. A clean run allows.</figcaption>
+        <ol class="eval-flow relative m-0 list-none border-l-2 border-line p-0">
+          <li class="relative m-0 py-2 pl-5">
+            <strong class="block text-[0.95rem]">Identity matches the charter</strong>
+            <span class="block text-sm text-mute">The requesting agent must be the chartered agent.</span>
+          </li>
+          <li class="relative m-0 py-2 pl-5">
+            <strong class="block text-[0.95rem]">Lifecycle state is deployed and the credential is active</strong>
+            <span class="block text-sm text-mute">Suspended, decommissioned, or not-yet-deployed agents cannot act.</span>
+          </li>
+          <li class="relative m-0 py-2 pl-5">
+            <strong class="block text-[0.95rem]">Delegated authority has not expired</strong>
+            <span class="block text-sm text-mute">The review interval must still be current.</span>
+          </li>
+          <li class="relative m-0 py-2 pl-5">
+            <strong class="block text-[0.95rem]">Originating peer agent is trusted</strong>
+            <span class="block text-sm text-mute">Peer callers must be on the allow-list.</span>
+          </li>
+          <li class="relative m-0 py-2 pl-5">
+            <strong class="block text-[0.95rem]">Action is not explicitly prohibited</strong>
+            <span class="block text-sm text-mute">Charter prohibitions win over allowed tools.</span>
+          </li>
+          <li class="relative m-0 py-2 pl-5">
+            <strong class="block text-[0.95rem]">Tool and action are in scope</strong>
+            <span class="block text-sm text-mute">Only chartered tools and least-privilege actions proceed.</span>
+          </li>
+          <li class="relative m-0 py-2 pl-5">
+            <strong class="block text-[0.95rem]">Data classes are in scope</strong>
+            <span class="block text-sm text-mute">Out-of-scope data is denied even if the tool is allowed.</span>
+          </li>
+          <li class="relative m-0 py-2 pl-5">
+            <strong class="block text-[0.95rem]">Per-tool rate limit</strong>
+            <span class="block text-sm text-mute">Bursting past the tool’s rate limit denies.</span>
+          </li>
+          <li class="relative m-0 py-2 pl-5">
+            <strong class="block text-[0.95rem]">Custom parameter validators</strong>
+            <span class="block text-sm text-mute">A raising validator denies rather than crashing the gateway.</span>
+          </li>
+          <li class="relative m-0 py-2 pl-5">
+            <strong class="block text-[0.95rem]">Thresholds</strong>
+            <span class="block text-sm text-mute">Hard limit denies. Approval threshold escalates. Non-numeric, boolean, and non-finite values are denied.</span>
+          </li>
+          <li class="eval-end relative m-0 flex flex-wrap gap-2 pt-3 pl-5">
+            <span class="inline-flex items-center gap-1.5 rounded-lg border border-[#b7d8c8] bg-[#e7f3ee] px-2.5 py-1.5 text-sm text-allow"><i data-lucide="check"></i>allow</span>
+            <span class="inline-flex items-center gap-1.5 rounded-lg border border-[#e4d3a4] bg-[#f8f1de] px-2.5 py-1.5 text-sm text-escalate"><i data-lucide="triangle-exclamation-point"></i>escalate</span>
+            <span class="inline-flex items-center gap-1.5 rounded-lg border border-[#e4b8be] bg-[#f8e8ea] px-2.5 py-1.5 text-sm text-deny"><i data-lucide="x"></i>deny</span>
+          </li>
+        </ol>
+      </figure>
+      <p>Any other exception during evaluation becomes deny with reason <code>evaluation failed closed</code>. On release of an approved action the same checks run again, except the approval threshold (a human already accepted that) and the rate-limit counter (the escalation already consumed a slot).</p>
+    </article>
+  </main>
+
+  <footer class="border-t border-line bg-panel-2">
+    <div class="mx-auto w-[min(1160px,calc(100%-2.5rem))] py-5 text-sm text-mute">
+      <p class="mb-1.5">Educational reference implementation. Not legal, compliance, or security advice.</p>
+      <p class="mb-1.5">Author: Sean Amarasinghe</p>
+      <p class="m-0"><a href="https://github.com/szaranger/agent-governance">Source on GitHub</a>. Apache-2.0.</p>
+    </div>
+  </footer>
+  <script src="js/lucide.min.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>
