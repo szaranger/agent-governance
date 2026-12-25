@@ -10,12 +10,12 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Azeret+Mono:wght@400;600&family=Besley:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500;600&family=Besley:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="sticky top-0 z-20 border-b border-line bg-white/90 backdrop-blur-md">
+  <header class="sticky top-0 z-20 border-b border-line bg-[#f5f7f5]/94 backdrop-blur-md">
     <div class="relative mx-auto flex min-h-16 w-[min(1160px,calc(100%-2.5rem))] items-center justify-between gap-4 py-3">
       <a class="flex items-center gap-3 text-frost no-underline hover:text-frost" href="index.html">
         <img class="size-8 rounded-lg" src="icons/mark.svg" width="32" height="32" alt="">
@@ -43,7 +43,7 @@
   </header>
 
   <main id="main" class="page">
-    <section class="mb-14 grid items-stretch gap-8 lg:grid-cols-2">
+    <section class="hero mb-16 grid items-stretch gap-10 pt-2 lg:grid-cols-2 lg:gap-12 lg:pt-6">
       <div class="flex flex-col justify-center py-1">
         <h1>The agent never calls tools directly.</h1>
         <p class="lede">This library puts a gateway between an autonomous agent and every action it wants to take. Policy is enforced in code, so limits hold even if the agent is manipulated.</p>
@@ -56,7 +56,7 @@
         </div>
       </div>
 
-      <aside class="ledger overflow-hidden rounded-xl border border-line bg-panel shadow-[0_18px_40px_rgba(21,32,43,0.08)]" aria-label="Procurement agent decision log">
+      <aside class="ledger overflow-hidden rounded-xl border border-line bg-panel shadow-[0_12px_32px_rgba(24,35,32,0.08),0_2px_4px_rgba(24,35,32,0.03)]" aria-label="Procurement agent decision log">
         <div class="flex items-center justify-between gap-4 border-b border-line px-4 py-3 font-mono text-xs text-mute">
           <span>procurement-agent-01</span>
           <span class="inline-flex items-center gap-1.5">
@@ -94,7 +94,7 @@
     </section>
 
     <section class="section mb-12">
-      <h2>Output risk is not the whole problem</h2>
+      <h2 class="with-icon"><i data-lucide="shield-alert" class="icon-lg"></i>Output risk is not the whole problem</h2>
       <div class="prose">
         <p>Traditional AI governance asks whether an answer is accurate, fair, or compliant. Agents add action risk: they call tools, hold credentials, and change records without waiting for a human. Governance has to move from policy documents to runtime control.</p>
       </div>
@@ -106,15 +106,15 @@
             <div><strong class="block text-[0.95rem]">Agent request</strong><span class="block text-xs text-mute">tool, action, params</span></div>
           </div>
           <div class="justify-self-center font-mono text-lg text-mute max-lg:rotate-90" aria-hidden="true">→</div>
-          <div class="flex min-h-14 items-center gap-2 rounded-lg border border-[#b7d8c8] bg-[#e7f3ee] px-3 py-2.5 text-sm">
+          <div class="flex min-h-14 items-center gap-2 rounded-lg border border-[#b9dace] bg-[#ebf5f1] px-3 py-2.5 text-sm shadow-[0_1px_2px_rgba(24,35,32,0.04)]">
             <i data-lucide="shield" class="icon-lg text-allow"></i>
             <div><strong class="block text-[0.95rem]">Gateway</strong><span class="block text-xs text-mute">authorize() / govern()</span></div>
           </div>
-          <div class="justify-self-center font-mono text-lg text-mute max-lg:rotate-90" aria-hidden="true">→</div>
+          <div class="justify-self-center font-mono text-lg text-mute/70 max-lg:rotate-90" aria-hidden="true">→</div>
           <div class="grid gap-2">
-            <div class="flex items-center gap-2 rounded-lg border border-[#b7d8c8] bg-[#e7f3ee] px-2.5 py-1.5 text-sm text-allow"><i data-lucide="check"></i>allow</div>
-            <div class="flex items-center gap-2 rounded-lg border border-[#e4d3a4] bg-[#f8f1de] px-2.5 py-1.5 text-sm text-escalate"><i data-lucide="triangle-exclamation-point"></i>escalate</div>
-            <div class="flex items-center gap-2 rounded-lg border border-[#e4b8be] bg-[#f8e8ea] px-2.5 py-1.5 text-sm text-deny"><i data-lucide="x"></i>deny</div>
+            <div class="flex items-center gap-2 rounded-lg border border-[#b9dace] bg-[#ebf5f1] px-2.5 py-1.5 text-sm text-allow"><i data-lucide="check"></i>allow</div>
+            <div class="flex items-center gap-2 rounded-lg border border-[#e3d2a8] bg-[#faf5e8] px-2.5 py-1.5 text-sm text-escalate"><i data-lucide="triangle-exclamation-point"></i>escalate</div>
+            <div class="flex items-center gap-2 rounded-lg border border-[#e6c2c5] bg-[#faeeef] px-2.5 py-1.5 text-sm text-deny"><i data-lucide="x"></i>deny</div>
           </div>
         </div>
       </figure>
@@ -124,7 +124,7 @@
     </section>
 
     <section class="section mb-12">
-      <h2>Eight steps, in code</h2>
+      <h2 class="with-icon"><i data-lucide="list-ordered" class="icon-lg"></i>Eight steps, in code</h2>
       <ol class="steps m-0 grid list-none gap-3 p-0">
         <li class="grid grid-cols-[2rem_minmax(0,1fr)] items-start gap-3.5 rounded-xl border border-line bg-panel px-4 py-3.5">
           <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-allow font-mono text-sm font-semibold text-white" aria-hidden="true">1</span>
@@ -183,11 +183,11 @@
           </div>
         </li>
       </ol>
-      <p class="mt-4"><a href="model.html">Read the full model</a></p>
+      <p class="mt-4"><a class="inline-flex items-center gap-1.5" href="model.html">Read the full model<i data-lucide="arrow-right" class="size-4"></i></a></p>
     </section>
 
     <section class="section prose mb-0">
-      <h2>Install</h2>
+      <h2 class="with-icon"><i data-lucide="download" class="icon-lg"></i>Install</h2>
       <p>Python 3.10 or later. No third-party runtime packages.</p>
       <div class="code-block">
         <pre><code class="language-bash">pip install agentic-governance</code></pre>
@@ -204,8 +204,11 @@ uv run python -m agent_governance.demo</code></pre>
   <footer class="border-t border-line bg-panel-2">
     <div class="mx-auto w-[min(1160px,calc(100%-2.5rem))] py-5 text-sm text-mute">
       <p class="mb-1.5">Educational reference implementation. Not legal, compliance, or security advice.</p>
-      <p class="mb-1.5">Author: Sean Amarasinghe</p>
-      <p class="m-0"><a href="https://github.com/szaranger/agent-governance">Source on GitHub</a>. Apache-2.0.</p>
+      <p class="mb-1.5 flex items-center gap-2"><i data-lucide="user" class="size-4 shrink-0"></i><span>Built by Sean Amarasinghe</span></p>
+      <p class="m-0 flex items-center gap-2">
+        <svg class="brand-icon text-mute" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+        <a href="https://github.com/szaranger/agent-governance">Source on GitHub</a><span aria-hidden="true" class="text-mute/50">·</span><span>Apache-2.0</span>
+      </p>
     </div>
   </footer>
   <script src="js/lucide.min.js"></script>
